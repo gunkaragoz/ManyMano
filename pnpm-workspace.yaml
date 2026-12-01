@@ -10,7 +10,14 @@ allowBuilds:
 # - esbuild (dev-server CORS: any website could read dev-server responses).
 #   Transitive via drizzle-kit/vite; force the patched line. Dev-only
 #   exposure (`pnpm run dev`), but Dependabot stays red until pinned.
-# - hono 4.13.9 -> 4.13.13 (serveStatic double-decode can bypass path middleware).
+# - hono 4.13.9 -> 4.13.23 (serveStatic double-decode, csrf text/ping, mount()
+#   and RegExpRouter middleware bypasses, multipart validator skip, css escape).
+# - @hono/node-server 2.1.1 -> 2.1.11 (serveStatic double-decode, backslash
+#   path separator, ECONNRESET crash). Transitive via @modelcontextprotocol/sdk.
+# - minimatch 10.2.6 is NOT overridden (globparts amplification DoS). Only
+#   @react-router/fs-routes uses it, at build time, on our own fixed ignore
+#   globs. v11 drops the `makeRe` export fs-routes imports, and no patched v10
+#   exists. Revisit when fs-routes moves to minimatch 11.
 # - postcss-selector-parser 6.1.4 -> 7.1.6 (quadratic selector parsing).
 #   Tailwind 3 and postcss-nested require v6; no patched v6 is available.
 # - sharp 0.35.4 -> 0.35.5 (librsvg memory vulnerability).
@@ -25,7 +32,8 @@ allowBuilds:
 # Keep both in sync — any change requires a lockfile update.
 overrides:
   esbuild: ^0.28.0
-  hono: 4.13.13
+  hono: 4.13.23
+  "@hono/node-server": 2.1.11
   body-parser: 2.4.0
   fast-uri: 3.1.9
   ip-address: 10.7.4
