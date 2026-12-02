@@ -113,3 +113,28 @@ Entry format:
 - Judge after: at least 28 days after confirmed deployment, plus Search
   Console reporting lag. Judge on organizer creations landing on this path;
   sparse data is inconclusive.
+
+## 2026-12-01 — classroom supplies — template prepared
+
+- Why: [SignUpGenius's template library](https://www.signupgenius.com/templates)
+  and [SignUp.com's teacher donation guide](https://signup.com/best-teacher-donation-websites)
+  both cover classroom wish lists. The new template gives families a list
+  with quantities and drop-off instructions they can use for a midyear restock
+  or a back-to-school supply drive.
+- Page: `/signup-sheet/classroom-supplies`.
+- Baseline (28d before): new page with no prior search or conversion data.
+- Shipped: pending review and deployment.
+- Judge after: at least 28 days after deployment, plus Search Console reporting
+  lag. Review organizer creations from the new landing page.
+
+## 2026-12-01 — classroom party — winter example prepared
+
+- Why: [SignUp.com's winter party checklist](https://signup.com/Class-Party/Class-Party-Checklist-Holiday)
+  covers supplies and classroom helpers. The existing ManyMano template now
+  shows room parents sample quantities and roles for a winter class party.
+- Page: `/signup-sheet/classroom-party`.
+- Baseline: the November 30 snapshot (October 31–November 27) has no Search
+  Console page row or attributed organizer creations for this path.
+- Shipped: pending review and deployment.
+- Judge after: review December search queries and organizer creations after
+  at least 28 days and account for the short classroom party season.

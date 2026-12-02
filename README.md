@@ -199,9 +199,10 @@ When enabled, the endpoint is listed in `/.well-known/ai-catalog.json` and
 ## 🔎 SEO
 
 The [template library](https://manymano.com/templates) includes editable
+classroom supply wish lists, classroom party plans with a winter example,
 team snack schedules, trunk-or-treat planning, monthly food pantry shifts,
 general volunteer shifts, school field trip chaperones and committee meeting
-polls. The header create menu keeps a smaller selection; browse the library
+polls. The header create menu keeps a smaller selection. Browse the library
 for the full catalog.
 
 [Pulse](https://manymano.com/pulse) shows the six most popular templates in
