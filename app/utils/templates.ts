@@ -347,6 +347,7 @@ export const TEMPLATES: EventTemplate[] = [
       intro: [
         "Classroom parties go smoothly with a few helpers in the room and the right supplies on the table. This template has a short setup shift, helper roles during the party, and a list of things to bring.",
         "Room parents can share one link with the whole class and see at a glance what's covered.",
+        "For a winter class party, try two setup helpers, two paper snowflake craft helpers and one cleanup helper. Ask one family to bring paper and another to bring glue sticks. If your teacher approves snacks, add two slots for 12 individually packaged servings each.",
       ],
       tips: [
         "Check the school's food policy and put it in the description — many classrooms need store-bought, labeled snacks.",
@@ -378,6 +379,52 @@ export const TEMPLATES: EventTemplate[] = [
         { name: "Setup", startTime: "13:30", endTime: "14:00", days: { kind: "all" }, tasks: [task("Set up tables and decorations", 2)] },
         { name: "Party", startTime: "14:00", endTime: "15:00", days: { kind: "all" }, tasks: [task("Game leader", 1), task("Craft helper", 2), task("Cleanup helper", 1)] },
         { name: "Things to bring", startTime: "", endTime: "", days: { kind: "all" }, tasks: [task("Snack", 4), task("Drinks", 2), task("Plates and napkins", 1), task("Craft supplies", 1)] },
+      ],
+    },
+  },
+  {
+    slug: "classroom-supplies",
+    type: "SIGNUP_SHEET",
+    name: "Classroom supplies",
+    tagline: "A teacher wish list with quantities and drop-off details",
+    category: "school",
+    icon: "backpack",
+    seo: {
+      title: "Classroom Supply Sign-Up Sheet — Free Template",
+      description: "Share a teacher wish list for a back-to-school supply drive or midyear restock. Set quantities and tell families where to drop items off. No accounts.",
+      h1: "Classroom supply sign-up sheet",
+      intro: [
+        "Help families see what the classroom still needs. Start with common items like pencils, glue sticks and tissues, then swap in the supplies from your teacher’s wish list.",
+        "Each spot is one contribution, such as a box of tissues or a pack of pencils. Choose how many contributions you need for each item, add a drop-off deadline and share the link with families.",
+      ],
+      tips: [
+        "Put the pack size or item type in the label, such as a pack of 12 pencils or black dry-erase markers.",
+        "Ask the teacher what’s running low before you share the list.",
+        "Tell families whether to send supplies with their child or leave them at the school office.",
+      ],
+      faqs: [
+        {
+          question: "Can several families bring the same supply?",
+          answer: "Yes. If you need four boxes of tissues, set the capacity to four so four families can each claim a box.",
+        },
+        {
+          question: "Do families book a drop-off time?",
+          answer: "The starter has no time slots. Families claim an item and can drop it off according to the instructions on the sheet.",
+        },
+      ],
+    },
+    prefill: {
+      details: {
+        title: "Classroom Supply Wish List",
+        description: "Please bring the supplies you sign up for by the date on this sheet. Send them in with your child or leave them at [drop-off location]. Thank you!",
+        location: "[Drop-off location]",
+        timezone: null,
+      },
+      anchor: { kind: "offset", offsetDays: 7 },
+      dates: { mode: "single" },
+      shifts: [
+        { name: "School supplies", startTime: "", endTime: "", days: { kind: "all" }, tasks: [task("Pack of 12 pencils", 3), task("Pack of 4 glue sticks", 3), task("Pack of black dry-erase markers", 2)] },
+        { name: "Classroom essentials", startTime: "", endTime: "", days: { kind: "all" }, tasks: [task("Box of tissues", 4), task("Roll of paper towels", 2)] },
       ],
     },
   },

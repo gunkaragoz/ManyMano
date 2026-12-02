@@ -25,6 +25,7 @@ import {
 import { expandDates } from "~/utils/recurrence";
 import { selectionToSpec } from "~/utils/formDates";
 import { loadTemplatePage } from "~/components/TemplatePage";
+import { loader as signupLoader } from "~/routes/create.signup";
 import { loader as libraryLoader } from "~/routes/templates._index";
 import { loader as sitemapLoader } from "~/routes/sitemap[.]xml";
 import { loader as llmsLoader } from "~/routes/llms[.]txt";
@@ -236,7 +237,7 @@ describe("template catalog", () => {
   });
 
   it("new templates appear in the library and discovery pages without changing the create menu", async () => {
-    const slugs = ["snack-schedule", "trunk-or-treat", "food-pantry-shifts", "volunteer", "committee-meeting", "field-trip-chaperones"];
+    const slugs = ["snack-schedule", "trunk-or-treat", "food-pantry-shifts", "volunteer", "committee-meeting", "field-trip-chaperones", "classroom-supplies"];
     const library = (await libraryLoader()).data.templates;
     const context = routeContext(testEnv(createSqliteD1()));
     const args = { request: new Request(SITE_URL), url: new URL(SITE_URL), pattern: "/", params: {}, context };
@@ -254,6 +255,27 @@ describe("template catalog", () => {
       "book-fair", "meal-train", "parent-teacher-conferences", "staff-appreciation-week", "bake-sale",
       "team-meeting", "family-reunion", "book-club", "happy-hour", "pta-meeting",
     ]);
+  });
+
+  it("opens the classroom supply form with a drop-off date and untimed contributions", async () => {
+    const page = loadTemplatePage("classroom-supplies", "SIGNUP_SHEET");
+    const url = new URL(page.template.createPath, SITE_URL);
+    const context = routeContext(testEnv(createSqliteD1()));
+    const result = await signupLoader({ request: new Request(url), url, pattern: "/create/signup", params: {}, context });
+    const { prefill } = result.data;
+    if (prefill.status !== "ready") throw new Error("missing classroom supply prefill");
+    const today = "2026-12-28";
+    const resolved = resolveSignupPrefill(prefill.prefill, { today, timezone: "UTC" });
+    if (isUnsupported(resolved)) throw new Error(resolved.reason);
+
+    expect(resolved.details.eventDate).toBe("2027-01-04");
+    expect(resolved.shifts.every((shift) => !shift.startTime && !shift.endTime)).toBe(true);
+    const submission = simulateSignupSubmission(resolved, today);
+    if ("error" in submission) throw new Error(submission.error);
+    expect(submission.rows).toEqual(expect.arrayContaining([
+      expect.objectContaining({ title: "Pack of 12 pencils", capacity: 3 }),
+      expect.objectContaining({ title: "Box of tissues", capacity: 4 }),
+    ]));
   });
 
   it("snack schedule generates eight Saturday games with one family per game", () => {
