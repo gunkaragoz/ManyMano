@@ -51,6 +51,11 @@ Workers Builds on branches other than main, without an explicit CLOUDFLARE_ENV,
 prerender with the top-level preview vars. Explicit production and staging
 builds keep their selected environment's vars.
 
+Production deploys come from Workers Builds on pushes to main. If a merge
+shows no "Workers Builds: manymano" check on GitHub, Cloudflare missed the
+push and nothing was built; push another commit to main (or run
+`pnpm run deploy`) to ship it.
+
 Production stores a 10% sample of invocation logs and a 1% sample of traces.
 Both the top-level and explicit production build configurations preserve this
 policy; staging and branch previews do not persist logs.
