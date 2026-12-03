@@ -7,7 +7,6 @@
 // per loader, fully typed, no casts at call sites.
 
 import { createContext, type RouterContextProvider } from "react-router";
-import type { D1Database } from "@cloudflare/workers-types";
 
 export interface CloudflareEnv {
   ASSETS?: Fetcher;

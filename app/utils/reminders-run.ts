@@ -12,7 +12,6 @@
 // retries never double-email; partial failures stay unmarked for next time.
 
 import type { AppDb } from "~/db";
-import type { D1Database } from "@cloudflare/workers-types";
 import { getEmailSenderConfig, sendEmail, type EmailProvider } from "~/utils/email";
 import { getEmailLimits, trackEmailUsage, type EmailLimits } from "~/utils/quota";
 import {

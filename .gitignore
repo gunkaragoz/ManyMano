@@ -9,3 +9,4 @@ build
 .pnpm-store
 .DS_Store
 seo/data
+worker-configuration.d.ts
