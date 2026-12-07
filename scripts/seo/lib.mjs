@@ -438,8 +438,7 @@ export function renderReport(s) {
   L.push("", "</details>", "");
 
   L.push("## This week's decision", "");
-  L.push("Pick **one** change (or none) using the playbook in `seo/README.md`, then record it in `seo/LOG.md`.");
-  L.push("Run `/seo-weekly` in Claude Code for a recommendation with sources.");
+  L.push("Pick **one** change (or none), then record it in `seo/LOG.md`. `node scripts/seo/review-context.mjs` lists verdicts due and candidates.");
   return L.join("\n");
 }
 
