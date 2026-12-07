@@ -7,6 +7,7 @@ import {
   logProblems,
   pageMetrics,
   parseLog,
+  snapshotOnOrBefore,
   suggestVerdict,
 } from "../../scripts/seo/lib.mjs";
 import { appendOnlyProblems } from "../../scripts/check-log-append-only.mjs";
@@ -89,5 +90,18 @@ describe("appendOnlyProblems", () => {
     expect(appendOnlyProblems("a\nb\n", "a\nb\nc\n")).toEqual([]);
     expect(appendOnlyProblems("a\nb\n", "a\nB\n").length).toBe(1);
     expect(appendOnlyProblems("a\nb\nc\n", "a\nc\n").length).toBe(1);
+  });
+});
+
+describe("baseline snapshot", () => {
+  const snaps = [{ date: "2026-11-02" }, { date: "2026-11-27" }];
+  it("is the latest snapshot on or before the change", () => {
+    expect(snapshotOnOrBefore(snaps, "2026-11-10")?.date).toBe("2026-11-02");
+  });
+  it("is null when the change predates every snapshot, so the verdict is inconclusive", () => {
+    const base = snapshotOnOrBefore(snaps, "2026-10-01");
+    expect(base).toBeNull();
+    const now = { date: "2026-11-27", search: { pages: [{ path: "/p", impressions: 900, clicks: 25, ctr: 0.03, position: 6 }] }, conversions: { rows: [] } };
+    expect(suggestVerdict(pageMetrics(base, "/p"), pageMetrics(now, "/p")).verdict).toBe("inconclusive");
   });
 });

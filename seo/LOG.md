@@ -138,3 +138,14 @@ Entry format:
 - Shipped: pending review and deployment.
 - Judge after: review December search queries and organizer creations after
   at least 28 days and account for the short classroom party season.
+
+## 2026-12-07 — sitewide — weekly review moved from prose to code
+
+- Why: a blinded ablation (3 runs per condition, 2 tasks) found the
+  seo-weekly skill and `seo/BRIEF.md` didn't beat a minimal `AGENTS.md` by
+  the pre-registered 2-point margin. The rules they stated now live in code:
+  `scripts/seo/review-context.mjs` (staleness, verdicts due, candidates,
+  traps), `suggestVerdict` and the LOG lint in `tests/unit/seo-log.test.ts`.
+- Changed: deleted `.claude/skills/seo-weekly/` and `seo/BRIEF.md`;
+  `seo/README.md` keeps setup and troubleshooting only. No site pages changed.
+- Shipped: pending review (this PR). No search or conversion test to judge.
