@@ -442,3 +442,134 @@ export function renderReport(s) {
   L.push("Run `/seo-weekly` in Claude Code for a recommendation with sources.");
   return L.join("\n");
 }
+
+// ---------------------------------------------------------------------------
+// seo/LOG.md — parsed so its rules are checked by tests, not by reading prose.
+// ---------------------------------------------------------------------------
+
+/** A test runs at least this long before it can be judged. */
+export const MIN_JUDGE_DAYS = 28;
+/** A snapshot older than this is stale: say so before using it. */
+export const STALE_SNAPSHOT_DAYS = 8;
+
+const HEADING = /^## (\d{4}-\d{2}-\d{2}) — (.+?) — (.+)$/;
+const ISO = /\b(\d{4}-\d{2}-\d{2})\b/;
+const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400_000);
+
+/**
+ * Entries after the first `---` line. Each: { line, date, page, title,
+ * fields: { why, judgeAfter, verdict, … } } — field keys are the bullet labels,
+ * lower-camel-cased ("Judge after" → judgeAfter); continuation lines are joined.
+ */
+/** @typedef {{ line: number, raw: string, date: string | null, page: string | null, title: string | null, fields: Record<string, string> }} LogEntry */
+
+/** @param {string} md @returns {LogEntry[]} */
+export function parseLog(md) {
+  const lines = md.split("\n");
+  const start = lines.findIndex((l) => l.trim() === "---");
+  /** @type {LogEntry[]} */
+  const entries = [];
+  /** @type {LogEntry | null} */
+  let cur = null;
+  /** @type {string | null} */
+  let field = null;
+  for (let i = start + 1; i < lines.length; i++) {
+    const l = lines[i];
+    if (l.startsWith("## ")) {
+      const m = HEADING.exec(l);
+      cur = { line: i + 1, raw: l, date: m?.[1] ?? null, page: m?.[2] ?? null, title: m?.[3] ?? null, fields: {} };
+      entries.push(cur);
+      field = null;
+      continue;
+    }
+    if (!cur) continue;
+    const b = /^- ([A-Z][A-Za-z ]*?): ?(.*)$/.exec(l);
+    if (b) {
+      field = b[1].toLowerCase().replace(/ (\w)/g, (_, c) => c.toUpperCase());
+      cur.fields[field] = b[2];
+    } else if (field && /^\s+\S/.test(l)) {
+      cur.fields[field] += " " + l.trim();
+    } else if (!l.trim()) {
+      field = null;
+    }
+  }
+  return entries;
+}
+
+/** Problems with one LOG entry (empty when it follows the format). */
+export function logEntryProblems(e) {
+  const p = [];
+  if (!e.date) p.push(`line ${e.line}: heading must be "## YYYY-MM-DD — <page> — <what changed | verdict>"`);
+  if (!e.fields.why) p.push(`line ${e.line}: missing "- Why:"`);
+  const judge = e.fields.judgeAfter?.match(ISO)?.[1];
+  if (judge && e.date && dayDiff(e.date, judge) < MIN_JUDGE_DAYS) {
+    p.push(`line ${e.line}: Judge after ${judge} is under ${MIN_JUDGE_DAYS} days after ${e.date}`);
+  }
+  if (e.fields.verdict && !/^(win|miss|inconclusive)\b/.test(e.fields.verdict)) {
+    p.push(`line ${e.line}: Verdict must start with win, miss or inconclusive`);
+  }
+  return p;
+}
+
+/** Whole-log problems: per-entry format plus dates in append order. */
+export function logProblems(md) {
+  const entries = parseLog(md);
+  const p = entries.flatMap(logEntryProblems);
+  for (let i = 1; i < entries.length; i++) {
+    const [a, b] = [entries[i - 1].date, entries[i].date];
+    if (a && b && b < a) p.push(`line ${entries[i].line}: ${b} comes after ${a} — append new entries at the end`);
+  }
+  return p;
+}
+
+/**
+ * Changes whose Judge after date (an ISO date in that field) has passed and
+ * that no later entry for the same page has given a verdict.
+ */
+/** @param {LogEntry[]} entries @param {string} today @returns {LogEntry[]} */
+export function dueEntries(entries, today) {
+  return entries.filter((e, i) => {
+    const judge = e.fields.judgeAfter?.match(ISO)?.[1];
+    if (!judge || judge > today || e.fields.verdict) return false;
+    return !entries.slice(i + 1).some((l) => l.page === e.page && l.fields.verdict);
+  });
+}
+
+/** One page's numbers in a snapshot (null fields = data missing). */
+export function pageMetrics(snapshot, path) {
+  const s = snapshot?.search?.pages?.find((p) => p.path === path) ?? null;
+  const rows = snapshot?.conversions?.rows;
+  const conversions = rows ? rows.filter((r) => r.landing === path).reduce((n, r) => n + r.count, 0) : null;
+  return {
+    date: snapshot?.date ?? null,
+    impressions: s?.impressions ?? null,
+    clicks: s?.clicks ?? null,
+    ctr: s?.ctr ?? null,
+    position: s?.position ?? null,
+    conversions,
+  };
+}
+
+/**
+ * The playbook's verdict, from baseline and current page metrics. Conversions
+ * decide: more conversions → win; a search gain without them → miss; too
+ * little data → inconclusive. A human or agent confirms it.
+ */
+export function suggestVerdict(base, now, t = THRESHOLDS) {
+  if (base.conversions == null || now.conversions == null) return { verdict: "inconclusive", reason: "conversion data missing" };
+  if (now.conversions > base.conversions) return { verdict: "win", reason: `conversions ${base.conversions} → ${now.conversions}` };
+  if ((now.impressions ?? 0) < t.minImpressions) return { verdict: "inconclusive", reason: "under the impression threshold" };
+  const searchGain =
+    (now.clicks ?? 0) > (base.clicks ?? 0) || (base.position != null && now.position != null && now.position < base.position - 1);
+  return searchGain
+    ? { verdict: "miss", reason: `search improved but conversions stayed ${base.conversions} → ${now.conversions}` }
+    : { verdict: "miss", reason: "no gain on the search or the conversion side" };
+}
+
+/** Snapshot (from `snapshots`, sorted by date) closest to and not after `date`; else the oldest. */
+export function snapshotOnOrBefore(snapshots, date) {
+  const before = snapshots.filter((s) => s.date <= date);
+  return before.at(-1) ?? snapshots[0] ?? null;
+}
+
+export { dayDiff };

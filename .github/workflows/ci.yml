@@ -1,0 +1,38 @@
+name: CI
+
+# Typecheck, unit/contract tests (including the repo-convention tests in
+# tests/unit/conventions.test.ts and tests/unit/seo-log.test.ts), and the
+# pull-request-only checks: branch name and append-only seo/LOG.md.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm run test:unit
+      - name: Branch name
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-branch-name.mjs "$GITHUB_HEAD_REF"
+      - name: seo/LOG.md is append-only
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-log-append-only.mjs "origin/$GITHUB_BASE_REF"

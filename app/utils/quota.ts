@@ -321,7 +321,7 @@ export async function checkQuotaAlerts(
   if (!webhookUrl) return sent;
   const now = opts.now ?? new Date();
   const nowIso = now.toISOString();
-  const app = (opts.appName ?? "ManyMano").trim() || "ManyMano";
+  const app = (opts.appName ?? "").trim() || "App";
   const label = providerLabel(opts.provider ?? "resend");
   const limits = opts.limits ?? {
     dailyLimit: RESEND_DAILY_LIMIT,
