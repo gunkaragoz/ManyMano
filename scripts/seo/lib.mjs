@@ -565,10 +565,13 @@ export function suggestVerdict(base, now, t = THRESHOLDS) {
     : { verdict: "miss", reason: "no gain on the search or the conversion side" };
 }
 
-/** Snapshot (from `snapshots`, sorted by date) closest to and not after `date`; else the oldest. */
+/**
+ * Snapshot (from `snapshots`, sorted by date) closest to and not after `date`.
+ * null when none predates it: a later snapshot is not a baseline, and null
+ * makes the verdict "inconclusive (data missing)".
+ */
 export function snapshotOnOrBefore(snapshots, date) {
-  const before = snapshots.filter((s) => s.date <= date);
-  return before.at(-1) ?? snapshots[0] ?? null;
+  return snapshots.filter((s) => s.date <= date).at(-1) ?? null;
 }
 
 export { dayDiff };
