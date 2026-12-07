@@ -1,7 +1,7 @@
 import { getCloudflareEnv } from "~/utils/cloudflare-context";
 import type { HeadersFunction, LoaderFunctionArgs, MetaFunction } from "react-router";
 import { data } from "react-router";
-import { Link, useLoaderData, useNavigate, useNavigation } from "react-router";
+import { Link, useLoaderData, useMatches, useNavigate, useNavigation } from "react-router";
 import {
   Activity,
   ArrowRight,
@@ -179,6 +179,7 @@ function PopularTemplates({ stats }: { stats: PulseStats }) {
 
 export default function Pulse() {
   const { stats } = useLoaderData<typeof loader>();
+  const site = rootSiteFromMatches(useMatches());
   const navigate = useNavigate();
   const navigation = useNavigation();
   const switching = navigation.state !== "idle";
@@ -196,7 +197,7 @@ export default function Pulse() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-2">
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-            ManyMano <span className="text-blue-600">Pulse</span>
+            {site.siteName} <span className="text-blue-600">Pulse</span>
           </h1>
           <p className="text-xs font-medium text-slate-400">
             {prettyRange(stats.rangeStart, stats.rangeEnd)}
