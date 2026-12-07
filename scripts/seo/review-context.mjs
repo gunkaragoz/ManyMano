@@ -130,7 +130,7 @@ for (const d of ctx.due) {
   out.push(`- ${d.entry} (LOG line ${d.line})`);
   out.push(`  baseline: ${fmt(d.base)}`);
   out.push(`  now:      ${fmt(d.now)}`);
-  out.push(`  suggested verdict: ${d.suggested.verdict.toUpperCase()} — ${d.suggested.reason}`);
+  out.push(`  verdict (playbook rule, conversions decide): ${d.suggested.verdict.toUpperCase()} — ${d.suggested.reason}`);
 }
 out.push(`\n## Candidates (${ctx.candidates.length}) — the only pages eligible for a change`);
 for (const r of ctx.candidates) {

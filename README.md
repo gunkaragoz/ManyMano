@@ -38,30 +38,14 @@ ManyMano is architected to fit comfortably inside **Cloudflare's Free Tier**:
 - **Resend Transactional Email**: 3,000 free emails/month (default provider).
 - **SMTP / Amazon SES**: switch `EMAIL_PROVIDER` to `smtp` for higher volume via any SMTP server, including SES.
 
-The homepage and template library are prerendered as HTML, navigation data and
-Markdown during the build. They use the selected deployment's public vars;
-local overrides and credentials are excluded from prerendering. Event pages,
-creation forms and individual template pages keep their server loaders. The
-timezone picker computes its full list only when opened in the browser.
-Production initializes the React Router handler once per Worker isolate.
-Closed date pickers skip calendar generation, UTC calculations avoid locale
-formatters, and creation forms share a loader-provided day for hydration.
-
-Workers Builds on branches other than main, without an explicit CLOUDFLARE_ENV,
-prerender with the top-level preview vars. Explicit production and staging
-builds keep their selected environment's vars.
-
 Production deploys come from Workers Builds on pushes to main. If a merge
 shows no "Workers Builds: manymano" check on GitHub, Cloudflare missed the
 push and nothing was built; push another commit to main (or run
 `pnpm run deploy`) to ship it.
 
-Production stores a 10% sample of invocation logs and a 1% sample of traces.
-Both the top-level and explicit production build configurations preserve this
-policy; staging and branch previews do not persist logs.
-Query strings are redacted to protect organizer and cancellation tokens.
-Use Workers Observability to filter for outcome exceededCpu and compare CPU
-time by route after deployment.
+Production keeps a 10% sample of logs and 1% of traces (`wrangler.toml`,
+checked by `tests/unit/observability-config.test.ts`); query strings are
+redacted because they carry organizer and cancellation tokens.
 
 ### Step 1: Deploy the Worker
 ```bash
@@ -147,16 +131,8 @@ Open the URL from your `.dev.vars` `SITE_URL` in your browser (the dev server po
 
 ### Branch names
 
-Branch off `main` with one of four prefixes — nothing else:
-
-| Prefix | For |
-| --- | --- |
-| `feat/` | a new capability or a change to how something works |
-| `fix/` | a bug fix |
-| `doc/` | documentation only |
-| `chore/` | dependencies, config, tooling, housekeeping |
-
-Keep the rest short and readable: `feat/multi-day-repeating-sheets`, `fix/timezone-wiped-on-edit`, `chore/bump-wrangler`.
+`feat/`, `fix/`, `doc/` or `chore/` plus a short kebab-case name, e.g.
+`fix/timezone-wiped-on-edit`. CI checks it (`scripts/check-branch-name.mjs`).
 
 ---
 
@@ -221,8 +197,8 @@ template pages are server-rendered.
 A weekly, free-tools-only SEO habit lives in [`seo/`](seo/README.md): event
 creations are attributed to their landing page (`GET /api/conversions`), a
 GitHub Actions job checks every sitemap page plus Search Console and PageSpeed
-each Monday and opens an issue, and `/seo-weekly` in Claude Code recommends one
-change at a time.
+each Monday and opens an issue, and `node scripts/seo/review-context.mjs`
+turns the latest snapshot into the review's starting point.
 
 ---
 
