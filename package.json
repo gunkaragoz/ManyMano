@@ -10,7 +10,7 @@
     "build": "react-router build",
     "dev": "react-router dev",
     "start": "wrangler dev",
-    "typecheck": "react-router typegen && tsc",
+    "typecheck": "wrangler types && react-router typegen && tsc",
     "test:predeploy": "node tests/predeploy.mjs",
     "test:unit": "vitest run",
     "test:staging": "vitest run --config vitest.staging.config.ts",
@@ -39,7 +39,6 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "4.20260702.1",
     "@testing-library/react": "^16.3.3",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
