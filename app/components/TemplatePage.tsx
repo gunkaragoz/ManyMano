@@ -282,6 +282,17 @@ export default function TemplatePage() {
         ))}
       </section>
 
+      {t.seo.officialGuide && (
+        <p className="text-sm">
+          <a
+            href={t.seo.officialGuide.url}
+            className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+          >
+            {t.seo.officialGuide.label}
+          </a>
+        </p>
+      )}
+
       <div className="text-center space-y-2 pt-2">
         <Link
           to={t.createPath}

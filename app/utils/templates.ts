@@ -2,9 +2,8 @@
 // pages (/templates and /templates/<slug>).
 //
 // Each template is a prefill in the normalized, relative shape from
-// ~/utils/prefill — dates are "next Monday", "tomorrow", never a fixed day —
-// so the create page resolves it against today like any copy. Copy stays
-// generic: no school, team, or business names, only placeholders.
+// ~/utils/prefill, so the create page can resolve it against today like any
+// copy. The editable sign-up text uses placeholders for organizer details.
 import type {
   PollPrefill,
   RelativeAnchor,
@@ -77,6 +76,7 @@ type TemplateBase = {
     intro: string[];
     tips: string[];
     faqs: Array<{ question: string; answer: string }>;
+    officialGuide?: { label: string; url: string };
   };
 };
 
@@ -230,6 +230,88 @@ export const TEMPLATES: EventTemplate[] = [
         { name: "Afternoon", startTime: "14:00", endTime: "15:45", days: { kind: "dateOffsets", values: [3, 4, 5, 6, 7] }, tasks: [task("Floor help", 1), task("Cashier", 2)] },
         { name: "Family night", startTime: "15:45", endTime: "17:15", days: { kind: "dateOffsets", values: [4] }, tasks: [task("Floor help", 1), task("Cashier", 2)] },
         { name: "Family night", startTime: "17:15", endTime: "18:45", days: { kind: "dateOffsets", values: [4] }, tasks: [task("Floor help", 1), task("Cashier", 2)] },
+      ],
+    },
+  },
+  {
+    slug: "spelling-bee",
+    type: "SIGNUP_SHEET",
+    name: "Spelling bee",
+    tagline: "Classroom helpers, judges, a pronouncer and event crew",
+    category: "school",
+    icon: "trophy",
+    seo: {
+      title: "Spelling Bee Volunteer Sign-Up Sheet — Free Template",
+      description:
+        "Free spelling bee volunteer sign-up template for schools and PTAs. Customize classroom helpers, judges, a pronouncer, recordkeepers and event shifts.",
+      h1: "Spelling bee volunteer sign-up sheet",
+      intro: [
+        "Organize a school spelling bee with a free volunteer sign-up sheet for classroom helpers, judges, a pronouncer, a recordkeeper and event helpers. Set the dates, shift times and number of volunteers needed, then share one link with families and staff.",
+        "This editable template includes four days of classroom helpers and a two-hour schoolwide bee later in the month. It starts on the next Monday. Adapt the schedule for your school, PTA or PTO, add a shift for each classroom, and remove any roles you already have covered. Volunteers can claim a spot without an account.",
+      ],
+      tips: [
+        "Add the teacher, room and confirmed time to each classroom shift so volunteers can choose a specific assignment. Start with one or two helpers per classroom and adjust the number of spots to match your needs.",
+        "Explain each role before volunteers arrive. The pronouncer reads words and permitted word information from the competition list, judges apply the local rules, and the recordkeeper tracks speller order and round results. Event helpers handle setup, check-in, seating and cleanup.",
+        "Share training instructions, arrival times and your school’s volunteer registration and check-in requirements. Brief officials on the competition list, accommodations, appeals and how the champion is determined.",
+        "Include a backup date and coordinator contact in the description. If the schedule changes, update the affected shifts and notify the volunteers.",
+      ],
+      faqs: [
+        {
+          question: "What volunteers do you need for a school spelling bee?",
+          answer:
+            "Common roles include classroom helpers, a pronouncer, judges, a recordkeeper and event helpers. Teachers or staff may fill some roles. Adjust the volunteer spots to match the number of classrooms, the competition format and your school’s staffing plan.",
+        },
+        {
+          question: "How do I create a spelling bee volunteer sign-up sheet?",
+          answer:
+            "Choose Use this template, enter your school name and event dates, then edit the shifts, roles and capacities. Add your organizer details and create the sheet to get a link you can share with families and staff.",
+        },
+        {
+          question: "Can I schedule classroom bees and a schoolwide final separately?",
+          answer:
+            "Yes. Each shift can run on selected dates within the event range. Add a shift for each classroom, choose its date and time, and schedule judges, the pronouncer and other officials for the schoolwide final.",
+        },
+        {
+          question: "Is the spelling bee volunteer template free?",
+          answer:
+            "Yes. The template and sign-up sheet are free. Volunteers can claim a spot with their name without creating an account. An optional email gives them a cancellation link.",
+        },
+        {
+          question: "Which rules should spelling bee officials use?",
+          answer:
+            "Confirm the rules your school will use before the bee and share them with officials and families. Scripps provides suggested rules for local spelling bees, and local organizers determine the procedures for their own competition.",
+        },
+      ],
+      officialGuide: {
+        label: "Scripps official guidance for local spelling bee rules",
+        url: "https://spellingbee.com/rules/",
+      },
+    },
+    prefill: {
+      details: {
+        title: "Spelling Bee Volunteers",
+        description:
+          "Help students feel welcome and ready to spell at [School name]!\n\nClassroom helpers assist the teacher with the bee, following the classroom format and timing confirmed by the teacher.\n\nAt the schoolwide bee, judges rule on spellings, the pronouncer reads from the competition list, the recordkeeper tracks each round, and event helpers assist with check-in, seating, setup and cleanup.\n\nCheck [school volunteer requirements] and follow [training and check-in instructions] before your shift. Contact [coordinator] with questions or to share your availability for [snow date].",
+        location: "[School name] classrooms and cafeteria",
+        timezone: null,
+      },
+      anchor: nextWeekday(MON),
+      dates: { mode: "range", spanDays: 25 },
+      shifts: [
+        {
+          name: "Classroom bee",
+          startTime: "",
+          endTime: "",
+          days: { kind: "dateOffsets", values: [0, 1, 2, 3] },
+          tasks: [task("Classroom helper", 2)],
+        },
+        {
+          name: "Schoolwide bee",
+          startTime: "14:00",
+          endTime: "16:00",
+          days: { kind: "dateOffsets", values: [24] },
+          tasks: [task("Judge", 2), task("Pronouncer", 1), task("Recordkeeper", 1), task("Event helper", 2)],
+        },
       ],
     },
   },
@@ -2059,9 +2141,8 @@ export function relatedTemplates(t: EventTemplate, count = 3): EventTemplate[] {
 }
 
 // ---------------------------------------------------------------------------
-// Words for the template pages. Templates have no fixed dates, so the pages
-// describe the pattern ("5 days in a row, from the next Monday") instead of
-// showing dates that would go stale.
+// Words for the template pages. Describe the schedule pattern so the preview
+// also makes sense when the template is used on different dates.
 // ---------------------------------------------------------------------------
 
 const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -2091,7 +2172,15 @@ export function describeTemplateSchedule(t: EventTemplate): string {
   }
   const { anchor, dates } = t.prefill;
   if (dates.mode === "single") return `One day, on ${anchorPhrase(anchor)}`;
-  if (dates.mode === "range") return `${dates.spanDays} days in a row, from ${anchorPhrase(anchor)}`;
+  if (dates.mode === "range") {
+    if (t.prefill.shifts.every((shift) => shift.days.kind === "dateOffsets")) {
+      const daysWithShifts = new Set(
+        t.prefill.shifts.flatMap(({ days }) => days.kind === "dateOffsets" ? days.values : [])
+      ).size;
+      if (daysWithShifts < dates.spanDays) return `${daysWithShifts} days with shifts across a ${dates.spanDays}-day range`;
+    }
+    return `${dates.spanDays} days in a row, from ${anchorPhrase(anchor)}`;
+  }
   const rule = dates.rule;
   const every =
     rule.type === "daily"

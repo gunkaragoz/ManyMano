@@ -237,7 +237,7 @@ describe("template catalog", () => {
   });
 
   it("new templates appear in the library and discovery pages without changing the create menu", async () => {
-    const slugs = ["snack-schedule", "trunk-or-treat", "food-pantry-shifts", "volunteer", "committee-meeting", "field-trip-chaperones", "classroom-supplies"];
+    const slugs = ["snack-schedule", "trunk-or-treat", "food-pantry-shifts", "volunteer", "committee-meeting", "field-trip-chaperones", "classroom-supplies", "spelling-bee"];
     const library = (await libraryLoader()).data.templates;
     const context = routeContext(testEnv(createSqliteD1()));
     const args = { request: new Request(SITE_URL), url: new URL(SITE_URL), pattern: "/", params: {}, context };
@@ -276,6 +276,40 @@ describe("template catalog", () => {
       expect.objectContaining({ title: "Pack of 12 pencils", capacity: 3 }),
       expect.objectContaining({ title: "Box of tissues", capacity: 4 }),
     ]));
+  });
+
+  it("opens the spelling bee form with future dates and reusable volunteer shifts", async () => {
+    const { template } = loadTemplatePage("spelling-bee", "SIGNUP_SHEET");
+    const url = new URL(template.createPath, SITE_URL);
+    const context = routeContext(testEnv(createSqliteD1()));
+    const result = await signupLoader({ request: new Request(url), url, pattern: "/create/signup", params: {}, context });
+    const { prefill } = result.data;
+    if (prefill.status !== "ready") throw new Error("missing spelling bee prefill");
+
+    const today = "2027-01-18";
+    const timezone = "America/New_York";
+    const resolved = resolveSignupPrefill(prefill.prefill, { today, timezone });
+    if (isUnsupported(resolved)) throw new Error(resolved.reason);
+    const submission = simulateSignupSubmission(resolved, today);
+    if ("error" in submission) throw new Error(submission.error);
+
+    expect(submission.rows.map(({ date, title }) => [date, title])).toEqual([
+      ["2027-01-25", "Classroom helper"],
+      ["2027-01-26", "Classroom helper"],
+      ["2027-01-27", "Classroom helper"],
+      ["2027-01-28", "Classroom helper"],
+      ["2027-02-18", "Judge"],
+      ["2027-02-18", "Pronouncer"],
+      ["2027-02-18", "Recordkeeper"],
+      ["2027-02-18", "Event helper"],
+    ]);
+    expect(resolved.shifts[0]).toMatchObject({ startTime: "", endTime: "", tasks: [{ title: "Classroom helper", capacity: 2 }] });
+    expect(resolved.shifts[1]).toMatchObject({ startTime: "14:00", endTime: "16:00" });
+
+    const reused = resolveSignupPrefill(prefill.prefill, { today: "2027-01-25", timezone });
+    if (isUnsupported(reused)) throw new Error(reused.reason);
+    expect(reused.details.eventDate).toBe("2027-02-01");
+    expect(reused.shifts[1].days).toEqual(["2027-02-25"]);
   });
 
   it("snack schedule generates eight Saturday games with one family per game", () => {
