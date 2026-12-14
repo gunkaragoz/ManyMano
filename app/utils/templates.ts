@@ -2,9 +2,8 @@
 // pages (/templates and /templates/<slug>).
 //
 // Each template is a prefill in the normalized, relative shape from
-// ~/utils/prefill — dates are "next Monday", "tomorrow", never a fixed day —
-// so the create page resolves it against today like any copy. Copy stays
-// generic: no school, team, or business names, only placeholders.
+// ~/utils/prefill, so the create page can resolve it against today like any
+// copy. The editable sign-up text uses placeholders for organizer details.
 import type {
   PollPrefill,
   RelativeAnchor,
@@ -77,6 +76,7 @@ type TemplateBase = {
     intro: string[];
     tips: string[];
     faqs: Array<{ question: string; answer: string }>;
+    sources?: Array<{ label: string; url: string }>;
   };
 };
 
@@ -230,6 +230,73 @@ export const TEMPLATES: EventTemplate[] = [
         { name: "Afternoon", startTime: "14:00", endTime: "15:45", days: { kind: "dateOffsets", values: [3, 4, 5, 6, 7] }, tasks: [task("Floor help", 1), task("Cashier", 2)] },
         { name: "Family night", startTime: "15:45", endTime: "17:15", days: { kind: "dateOffsets", values: [4] }, tasks: [task("Floor help", 1), task("Cashier", 2)] },
         { name: "Family night", startTime: "17:15", endTime: "18:45", days: { kind: "dateOffsets", values: [4] }, tasks: [task("Floor help", 1), task("Cashier", 2)] },
+      ],
+    },
+  },
+  {
+    slug: "spelling-bee",
+    type: "SIGNUP_SHEET",
+    name: "Spelling bee",
+    tagline: "Classroom helpers, judges, a pronouncer and more",
+    category: "school",
+    icon: "trophy",
+    seo: {
+      title: "Spelling Bee Volunteer Sign-Up Sheet — Free Template",
+      description:
+        "Recruit classroom spelling bee helpers, judges, a pronouncer, a recordkeeper and event helpers with an editable volunteer sign-up sheet.",
+      h1: "Spelling bee volunteer sign-up sheet",
+      intro: [
+        "Give classroom helpers and schoolwide bee volunteers one place to sign up. The template starts with four days of classroom helpers and a schoolwide bee with spots for judges, a pronouncer, a recordkeeper and event helpers.",
+        "Aldrin PTA’s 2027 schedule has classroom bees January 25–28 and a schoolwide bee February 18 from 2 to 4 p.m. in the cafeteria. The draft uses those dates while the classroom bees are still upcoming. Confirm the teacher-selected times before sharing.",
+      ],
+      tips: [
+        "Create a shift for each teacher and fill in the time and room. Aldrin asks for one or two parent helpers per classroom and plans about 45–60 minutes for each classroom bee.",
+        "Share the training instructions before the event. Aldrin lists January 4–8 for parent sign-ups and January 11–15 for volunteer training videos. Aldrin also asks school volunteers to register with Volunteer FCPS and bring an ID for the visitor kiosk.",
+        "Adjust staffing to your school’s needs and brief the judges and pronouncer on your local rules and competition list. Have the recordkeeper track speller order and the results of each round.",
+      ],
+      faqs: [
+        {
+          question: "What should I do if the schoolwide bee moves to the snow date?",
+          answer:
+            "Aldrin’s snow date is February 25, 2–4 p.m. Keep it in your instructions and confirm availability with your schoolwide volunteers. If the bee moves, update the schoolwide shift and its date, then notify the volunteers.",
+        },
+        {
+          question: "Can I use the template for my own school or a different year?",
+          answer:
+            "Yes. Change the school, dates, shift times and capacities in the draft. Starting January 25, 2027, new drafts use the next Monday and keep the same spacing between the classroom and schoolwide shifts.",
+        },
+      ],
+      sources: [
+        { label: "Aldrin PTA’s 2027 spelling bee schedule and volunteer roles", url: "https://aldrinpta.org/spelling-bee-2027" },
+        { label: "Aldrin Elementary volunteer registration and check-in", url: "https://aldrines.fcps.edu/volunteer-aldrin" },
+        { label: "Scripps 2027 Suggested Rules for Spelling Bees", url: "https://spellingbee.com/sites/default/files/inline-files/2027_Suggested_Rules_for_Spelling_Bees.pdf" },
+      ],
+    },
+    prefill: {
+      details: {
+        title: "Spelling Bee Volunteers",
+        description:
+          "Help students feel welcome and ready to spell at [School name]!\n\nClassroom helpers assist the teacher with the bee, including oral and written spelling as directed. Each classroom bee takes about 45–60 minutes.\n\nAt the schoolwide bee, judges rule on spellings, the pronouncer reads from the competition list, the recordkeeper tracks each round, and event helpers assist with check-in, seating, setup and cleanup.\n\nCheck [school volunteer requirements] and follow [training and check-in instructions] before your shift. Contact [coordinator] with questions or to share your availability for [snow date].",
+        location: "[School name] classrooms and cafeteria",
+        timezone: null,
+      },
+      anchor: { ...nextWeekday(MON), preferredDate: "2027-01-25" },
+      dates: { mode: "range", spanDays: 25 },
+      shifts: [
+        {
+          name: "Classroom bee",
+          startTime: "",
+          endTime: "",
+          days: { kind: "dateOffsets", values: [0, 1, 2, 3] },
+          tasks: [task("Classroom helper", 2)],
+        },
+        {
+          name: "Schoolwide bee",
+          startTime: "14:00",
+          endTime: "16:00",
+          days: { kind: "dateOffsets", values: [24] },
+          tasks: [task("Judge", 2), task("Pronouncer", 1), task("Recordkeeper", 1), task("Event helper", 2)],
+        },
       ],
     },
   },
@@ -2059,9 +2126,8 @@ export function relatedTemplates(t: EventTemplate, count = 3): EventTemplate[] {
 }
 
 // ---------------------------------------------------------------------------
-// Words for the template pages. Templates have no fixed dates, so the pages
-// describe the pattern ("5 days in a row, from the next Monday") instead of
-// showing dates that would go stale.
+// Words for the template pages. Describe the schedule pattern so the preview
+// also makes sense when the template is used on different dates.
 // ---------------------------------------------------------------------------
 
 const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -2091,7 +2157,15 @@ export function describeTemplateSchedule(t: EventTemplate): string {
   }
   const { anchor, dates } = t.prefill;
   if (dates.mode === "single") return `One day, on ${anchorPhrase(anchor)}`;
-  if (dates.mode === "range") return `${dates.spanDays} days in a row, from ${anchorPhrase(anchor)}`;
+  if (dates.mode === "range") {
+    if (t.prefill.shifts.every((shift) => shift.days.kind === "dateOffsets")) {
+      const daysWithShifts = new Set(
+        t.prefill.shifts.flatMap(({ days }) => days.kind === "dateOffsets" ? days.values : [])
+      ).size;
+      if (daysWithShifts < dates.spanDays) return `${daysWithShifts} days with shifts across a ${dates.spanDays}-day range`;
+    }
+    return `${dates.spanDays} days in a row, from ${anchorPhrase(anchor)}`;
+  }
   const rule = dates.rule;
   const every =
     rule.type === "daily"
