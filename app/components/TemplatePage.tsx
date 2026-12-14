@@ -282,19 +282,15 @@ export default function TemplatePage() {
         ))}
       </section>
 
-      {t.seo.sources && (
-        <section className="space-y-2">
-          <h2 className="text-lg font-bold text-slate-900">Sources</h2>
-          <ul className="space-y-1 text-sm">
-            {t.seo.sources.map(({ label, url }) => (
-              <li key={url}>
-                <a href={url} className="text-blue-700 underline underline-offset-2 hover:text-blue-900">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {t.seo.officialGuide && (
+        <p className="text-sm">
+          <a
+            href={t.seo.officialGuide.url}
+            className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+          >
+            {t.seo.officialGuide.label}
+          </a>
+        </p>
       )}
 
       <div className="text-center space-y-2 pt-2">

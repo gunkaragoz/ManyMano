@@ -76,7 +76,7 @@ type TemplateBase = {
     intro: string[];
     tips: string[];
     faqs: Array<{ question: string; answer: string }>;
-    sources?: Array<{ label: string; url: string }>;
+    officialGuide?: { label: string; url: string };
   };
 };
 
@@ -237,50 +237,65 @@ export const TEMPLATES: EventTemplate[] = [
     slug: "spelling-bee",
     type: "SIGNUP_SHEET",
     name: "Spelling bee",
-    tagline: "Classroom helpers, judges, a pronouncer and more",
+    tagline: "Classroom helpers, judges, a pronouncer and event crew",
     category: "school",
     icon: "trophy",
     seo: {
       title: "Spelling Bee Volunteer Sign-Up Sheet — Free Template",
       description:
-        "Recruit classroom spelling bee helpers, judges, a pronouncer, a recordkeeper and event helpers with an editable volunteer sign-up sheet.",
+        "Free spelling bee volunteer sign-up template for schools and PTAs. Customize classroom helpers, judges, a pronouncer, recordkeepers and event shifts.",
       h1: "Spelling bee volunteer sign-up sheet",
       intro: [
-        "Give classroom helpers and schoolwide bee volunteers one place to sign up. The template starts with four days of classroom helpers and a schoolwide bee with spots for judges, a pronouncer, a recordkeeper and event helpers.",
-        "Aldrin PTA’s 2027 schedule has classroom bees January 25–28 and a schoolwide bee February 18 from 2 to 4 p.m. in the cafeteria. The draft uses those dates while the classroom bees are still upcoming. Confirm the teacher-selected times before sharing.",
+        "Organize a school spelling bee with a free volunteer sign-up sheet for classroom helpers, judges, a pronouncer, a recordkeeper and event helpers. Set the dates, shift times and number of volunteers needed, then share one link with families and staff.",
+        "This editable template includes four days of classroom helpers and a two-hour schoolwide bee later in the month. It starts on the next Monday. Adapt the schedule for your school, PTA or PTO, add a shift for each classroom, and remove any roles you already have covered. Volunteers can claim a spot without an account.",
       ],
       tips: [
-        "Create a shift for each teacher and fill in the time and room. Aldrin asks for one or two parent helpers per classroom and plans about 45–60 minutes for each classroom bee.",
-        "Share the training instructions before the event. Aldrin lists January 4–8 for parent sign-ups and January 11–15 for volunteer training videos. Aldrin also asks school volunteers to register with Volunteer FCPS and bring an ID for the visitor kiosk.",
-        "Adjust staffing to your school’s needs and brief the judges and pronouncer on your local rules and competition list. Have the recordkeeper track speller order and the results of each round.",
+        "Add the teacher, room and confirmed time to each classroom shift so volunteers can choose a specific assignment. Start with one or two helpers per classroom and adjust the number of spots to match your needs.",
+        "Explain each role before volunteers arrive. The pronouncer reads words and permitted word information from the competition list, judges apply the local rules, and the recordkeeper tracks speller order and round results. Event helpers handle setup, check-in, seating and cleanup.",
+        "Share training instructions, arrival times and your school’s volunteer registration and check-in requirements. Brief officials on the competition list, accommodations, appeals and how the champion is determined.",
+        "Include a backup date and coordinator contact in the description. If the schedule changes, update the affected shifts and notify the volunteers.",
       ],
       faqs: [
         {
-          question: "What should I do if the schoolwide bee moves to the snow date?",
+          question: "What volunteers do you need for a school spelling bee?",
           answer:
-            "Aldrin’s snow date is February 25, 2–4 p.m. Keep it in your instructions and confirm availability with your schoolwide volunteers. If the bee moves, update the schoolwide shift and its date, then notify the volunteers.",
+            "Common roles include classroom helpers, a pronouncer, judges, a recordkeeper and event helpers. Teachers or staff may fill some roles. Adjust the volunteer spots to match the number of classrooms, the competition format and your school’s staffing plan.",
         },
         {
-          question: "Can I use the template for my own school or a different year?",
+          question: "How do I create a spelling bee volunteer sign-up sheet?",
           answer:
-            "Yes. Change the school, dates, shift times and capacities in the draft. Starting January 25, 2027, new drafts use the next Monday and keep the same spacing between the classroom and schoolwide shifts.",
+            "Choose Use this template, enter your school name and event dates, then edit the shifts, roles and capacities. Add your organizer details and create the sheet to get a link you can share with families and staff.",
+        },
+        {
+          question: "Can I schedule classroom bees and a schoolwide final separately?",
+          answer:
+            "Yes. Each shift can run on selected dates within the event range. Add a shift for each classroom, choose its date and time, and schedule judges, the pronouncer and other officials for the schoolwide final.",
+        },
+        {
+          question: "Is the spelling bee volunteer template free?",
+          answer:
+            "Yes. The template and sign-up sheet are free. Volunteers can claim a spot with their name without creating an account. An optional email gives them a cancellation link.",
+        },
+        {
+          question: "Which rules should spelling bee officials use?",
+          answer:
+            "Confirm the rules your school will use before the bee and share them with officials and families. Scripps provides suggested rules for local spelling bees, and local organizers determine the procedures for their own competition.",
         },
       ],
-      sources: [
-        { label: "Aldrin PTA’s 2027 spelling bee schedule and volunteer roles", url: "https://aldrinpta.org/spelling-bee-2027" },
-        { label: "Aldrin Elementary volunteer registration and check-in", url: "https://aldrines.fcps.edu/volunteer-aldrin" },
-        { label: "Scripps 2027 Suggested Rules for Spelling Bees", url: "https://spellingbee.com/sites/default/files/inline-files/2027_Suggested_Rules_for_Spelling_Bees.pdf" },
-      ],
+      officialGuide: {
+        label: "Scripps official guidance for local spelling bee rules",
+        url: "https://spellingbee.com/rules/",
+      },
     },
     prefill: {
       details: {
         title: "Spelling Bee Volunteers",
         description:
-          "Help students feel welcome and ready to spell at [School name]!\n\nClassroom helpers assist the teacher with the bee, including oral and written spelling as directed. Each classroom bee takes about 45–60 minutes.\n\nAt the schoolwide bee, judges rule on spellings, the pronouncer reads from the competition list, the recordkeeper tracks each round, and event helpers assist with check-in, seating, setup and cleanup.\n\nCheck [school volunteer requirements] and follow [training and check-in instructions] before your shift. Contact [coordinator] with questions or to share your availability for [snow date].",
+          "Help students feel welcome and ready to spell at [School name]!\n\nClassroom helpers assist the teacher with the bee, following the classroom format and timing confirmed by the teacher.\n\nAt the schoolwide bee, judges rule on spellings, the pronouncer reads from the competition list, the recordkeeper tracks each round, and event helpers assist with check-in, seating, setup and cleanup.\n\nCheck [school volunteer requirements] and follow [training and check-in instructions] before your shift. Contact [coordinator] with questions or to share your availability for [snow date].",
         location: "[School name] classrooms and cafeteria",
         timezone: null,
       },
-      anchor: { ...nextWeekday(MON), preferredDate: "2027-01-25" },
+      anchor: nextWeekday(MON),
       dates: { mode: "range", spanDays: 25 },
       shifts: [
         {

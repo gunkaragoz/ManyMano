@@ -114,8 +114,6 @@ export type RelativeAnchor =
       kind: "weekday";
       weekday: number;
       minOffsetDays: number;
-      /** A published first date to use while it is still upcoming. */
-      preferredDate?: string;
       /**
        * A yearly window ("MM-DD" to "MM-DD", inclusive) the first date must
        * not fall in — a school-year sheet opened in July starts in September.
@@ -226,13 +224,12 @@ export function resolveAnchor(anchor: RelativeAnchor, today: string): string | n
     case "offset":
       return addDays(today, anchor.offsetDays);
     case "weekday": {
-      const earliest = addDays(today, anchor.minOffsetDays);
-      const preferred = anchor.preferredDate;
       const window = anchor.outside;
       const inWindow = (d: string) => !!window && d.slice(5) >= window.from && d.slice(5) <= window.to;
-      const matches = (d: string) => weekdayOf(d) === anchor.weekday && !inWindow(d);
-      if (preferred && preferred >= earliest && matches(preferred)) return preferred;
-      return firstDateFrom(earliest, matches);
+      return firstDateFrom(
+        addDays(today, anchor.minOffsetDays),
+        (d) => weekdayOf(d) === anchor.weekday && !inWindow(d)
+      );
     }
     case "monthlyNth":
       return firstDateFrom(

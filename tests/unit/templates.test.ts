@@ -278,7 +278,7 @@ describe("template catalog", () => {
     ]));
   });
 
-  it("opens the spelling bee form with Aldrin's upcoming dates and reusable volunteer shifts", async () => {
+  it("opens the spelling bee form with future dates and reusable volunteer shifts", async () => {
     const { template } = loadTemplatePage("spelling-bee", "SIGNUP_SHEET");
     const url = new URL(template.createPath, SITE_URL);
     const context = routeContext(testEnv(createSqliteD1()));
@@ -286,7 +286,7 @@ describe("template catalog", () => {
     const { prefill } = result.data;
     if (prefill.status !== "ready") throw new Error("missing spelling bee prefill");
 
-    const today = "2026-12-14";
+    const today = "2027-01-18";
     const timezone = "America/New_York";
     const resolved = resolveSignupPrefill(prefill.prefill, { today, timezone });
     if (isUnsupported(resolved)) throw new Error(resolved.reason);
