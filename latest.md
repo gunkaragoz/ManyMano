@@ -1,6 +1,6 @@
-# SEO weekly check — 2026-12-15
+# SEO weekly check — 2026-12-21
 
-Site: https://manymano.com · 48 sitemap pages · search window 2026-11-15 → 2026-12-12
+Site: https://manymano.com · 48 sitemap pages · search window 2026-11-21 → 2026-12-18
 
 ## Health
 
@@ -9,48 +9,48 @@ No blocking errors.
 
 ## Search × conversions
 
-Site-wide: 6 clicks, 540 impressions. Search → create rate: 50.0%.
+Site-wide: 9 clicks, 633 impressions. Search → create rate: 44.4%.
 
 | Call | Page | Impr. | Clicks | CTR | Pos. | Conv. (search) | Upside conv./4wk | Why |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| 🎯 candidate | `/meeting-poll/family-reunion` | 70 | 1 | 1.4% | 14.1 | 1 (1) | 3.4 | converts (1) and sits at position 14.1 — a climb would pay |
-| · watch | `/signup-sheet/bake-sale` | 58 | 0 | 0.0% | 28.6 | 0 (0) | 3.2 | no conversions recorded yet |
-| · watch | `/signup-sheet/concession-stand` | 47 | 0 | 0.0% | 17.8 | 0 (0) | 2.6 | not enough impressions yet |
-| · watch | `/meeting-poll/book-club` | 38 | 0 | 0.0% | 8.3 | 0 (0) | 2.1 | not enough impressions yet |
-| · watch | `/meeting-poll/team-meeting` | 38 | 0 | 0.0% | 39.9 | 0 (0) | 2.1 | not enough impressions yet |
-| · watch | `/signup-sheet/parent-teacher-conferences` | 37 | 0 | 0.0% | 37.4 | 0 (0) | 2 | not enough impressions yet |
-| · watch | `/signup-sheet/meal-train` | 51 | 2 | 3.9% | 18.7 | 0 (0) | 1.8 | no conversions recorded yet |
-| · watch | `/create/poll` | 29 | 0 | 0.0% | 52.1 | 0 (0) | 1.6 | not enough impressions yet |
-| · watch | `/signup-sheet/thursday-folders` | 29 | 0 | 0.0% | 7.9 | 0 (0) | 1.6 | not enough impressions yet |
-| · watch | `/signupgenius-alternative` | 31 | 1 | 3.2% | 21.4 | 0 (0) | 1.2 | not enough impressions yet |
-| · watch | `/signup-sheet/book-fair` | 21 | 0 | 0.0% | 9.7 | 0 (0) | 1.2 | not enough impressions yet |
-| · watch | `/` | 25 | 1 | 4.0% | 8.7 | 4 (1) | 0.9 | not enough impressions yet |
-| · watch | `/create` | 14 | 0 | 0.0% | 4.6 | 0 (0) | 0.8 | not enough impressions yet |
-| · watch | `/signup-sheet/potluck` | 12 | 0 | 0.0% | 53.1 | 0 (0) | 0.7 | not enough impressions yet |
-| · watch | `/meeting-poll/happy-hour` | 10 | 0 | 0.0% | 5.1 | 0 (0) | 0.6 | not enough impressions yet |
+| 🎯 candidate | `/meeting-poll/family-reunion` | 84 | 1 | 1.2% | 14.8 | 1 (1) | 3.7 | converts (1) and sits at position 14.8 — a climb would pay |
+| · watch | `/signup-sheet/bake-sale` | 66 | 0 | 0.0% | 27.6 | 0 (0) | 3.2 | no conversions recorded yet |
+| · watch | `/signup-sheet/concession-stand` | 64 | 0 | 0.0% | 25.7 | 0 (0) | 3.1 | no conversions recorded yet |
+| · watch | `/signup-sheet/parent-teacher-conferences` | 40 | 0 | 0.0% | 43.1 | 0 (0) | 2 | not enough impressions yet |
+| · watch | `/signup-sheet/meal-train` | 58 | 2 | 3.4% | 18.4 | 0 (0) | 1.9 | no conversions recorded yet |
+| · watch | `/meeting-poll/book-club` | 38 | 0 | 0.0% | 8.6 | 0 (0) | 1.9 | not enough impressions yet |
+| · watch | `/signupgenius-alternative` | 46 | 1 | 2.2% | 19.3 | 1 (1) | 1.8 | not enough impressions yet |
+| · watch | `/create/poll` | 36 | 0 | 0.0% | 51.3 | 0 (0) | 1.8 | not enough impressions yet |
+| · watch | `/meeting-poll/team-meeting` | 29 | 0 | 0.0% | 37.7 | 0 (0) | 1.4 | not enough impressions yet |
+| · watch | `/signup-sheet/thursday-folders` | 29 | 0 | 0.0% | 8 | 0 (0) | 1.4 | not enough impressions yet |
+| · watch | `/signup-sheet/potluck` | 21 | 0 | 0.0% | 46.4 | 0 (0) | 1 | not enough impressions yet |
+| · watch | `/signup-sheet/book-fair` | 20 | 0 | 0.0% | 11.6 | 0 (0) | 1 | not enough impressions yet |
+| · watch | `/create` | 14 | 0 | 0.0% | 4.6 | 0 (0) | 0.7 | not enough impressions yet |
+| · watch | `/` | 22 | 1 | 4.5% | 9.5 | 2 (1) | 0.6 | not enough impressions yet |
+| · watch | `/meeting-poll/happy-hour` | 12 | 0 | 0.0% | 3.4 | 0 (0) | 0.6 | not enough impressions yet |
 
 Position moves of 3+ places (ignore unless they persist 2+ weeks):
 
-- `/signup-sheet/bake-sale` 40.4 → 28.6
+- `/signup-sheet/concession-stand` 17.8 → 25.7
 
 <details><summary>Top queries</summary>
 
 | Query | Page | Impr. | Clicks | Pos. |
 |---|---|---:|---:|---:|
-| bake sale sign up sheet | `/signup-sheet/bake-sale` | 33 | 0 | 36.2 |
-| family polls | `/meeting-poll/family-reunion` | 23 | 0 | 19.3 |
-| family poll | `/meeting-poll/family-reunion` | 17 | 0 | 18.9 |
-| book fair volunteer sign up sheet | `/signup-sheet/book-fair` | 10 | 0 | 11.8 |
-| concession stand fundraiser | `/signup-sheet/concession-stand` | 6 | 0 | 75.7 |
-| thursday folder | `/signup-sheet/thursday-folders` | 6 | 0 | 8.8 |
+| bake sale sign up sheet | `/signup-sheet/bake-sale` | 36 | 0 | 34.6 |
+| family polls | `/meeting-poll/family-reunion` | 25 | 0 | 19.8 |
+| family poll | `/meeting-poll/family-reunion` | 24 | 0 | 16.7 |
+| concession stand fundraiser | `/signup-sheet/concession-stand` | 14 | 0 | 79.7 |
+| book fair volunteer sign up sheet | `/signup-sheet/book-fair` | 8 | 0 | 16.9 |
+| meal train sign up | `/signup-sheet/meal-train` | 7 | 0 | 27.4 |
+| thursday folder | `/signup-sheet/thursday-folders` | 7 | 0 | 8.6 |
 | concession stand sign up sheet template | `/signup-sheet/concession-stand` | 5 | 0 | 6.2 |
-| meal train sign up | `/signup-sheet/meal-train` | 5 | 0 | 34 |
 | multimano | `/` | 4 | 0 | 30 |
-| meeting polls | `/create/poll` | 3 | 0 | 36.7 |
+| meeting polls | `/create/poll` | 4 | 0 | 41.5 |
 
 </details>
 
-Events created in the window by channel: direct 4 · search 3.
+Events created in the window by channel: search 4 · direct 3.
 
 ## Mobile speed (PageSpeed Insights)
 
